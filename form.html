@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Page</title>
+</head>
+<body>
+    <h1>Submission Results Page</h1>
+    <a href="index.html">Go back to the main page</a>
+
+    <script>
+        /*
+            This script segment is intended to simulate a form
+            getting data from a form post on the referring page.
+            We are only doing this for now until we go over a 
+            web server implementation that contains a server side
+            presence.
+        */
+        window.onload = function () {
+            //(GET method) get your query string values by field
+            var firstName = GetURLParameterValue("first");
+            var lastName = GetURLParameterValue("last");
+            //populate desired HTML elements with desired values
+            //we pass in the id name of the HTML element we want
+            //to populate with the query string text
+            // (e.g., id="fname" is found on the HTML element we
+            // want to populate with text)
+            document.getElementById("fname").textContent = firstName;
+            document.getElementById("lname").textContent = lastName;
+        };
+
+        //Function retrieves the requested GET parameter value from
+        //the query string. Input is the field name for the 
+        //field-value pair in the query string,
+        //e.g., field=value -> first=bob
+        function GetURLParameterValue(searchParameter) {
+            var queryString = window.location.search.substring(1);
+            var URLFieldValues = queryString.split('&');
+            for (var i = 0; i < URLFieldValues.length; i++) {
+                var parameterValues = URLFieldValues[i].split('=');
+                if (parameterValues[0] == searchParameter) {
+                    return parameterValues[1];
+                }
+            }
+        };
+    </script>
+    <p>First and Last Name</p>
+    <p>Submitted on the</p>
+    <p>Previous page</p>
+
+    <table style="border: 2px solid black;">
+        <tr>
+            <td>First Name:</td>
+            <td>Last Name:</td>
+        </tr>
+        <tr>
+            <td id="fname"></td>
+            <td id="lname"></td>
+        </tr>
+    </table>
+</body>
+</html>
